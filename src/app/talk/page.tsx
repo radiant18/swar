@@ -17,7 +17,7 @@ type View =
   | { k: "result"; r: OkResult; spoken: Option | null; confirmed: boolean }
   | { k: "fix"; r: OkResult | null };
 
-const glass = "bg-surface shadow-[inset_0_0_0_1px_rgba(26,26,26,0.1)]";
+const glass = "bg-surface shadow-[inset_0_0_0_1px_rgba(28,27,46,0.1)]";
 
 export default function Talk() {
   const { settings: s, phrases } = useSwar();
@@ -89,7 +89,7 @@ export default function Talk() {
       <div className="mx-auto flex min-h-full max-w-md flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
         <header className="flex items-center justify-between pt-2">
           <Link href="/" aria-label="Back" className={`press flex h-12 w-12 items-center justify-center rounded-full ${glass}`}><ChevronLeft size={24} /></Link>
-          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-ink-2 shadow-[inset_0_0_0_1px_rgba(26,26,26,0.12)]"><span className="h-1.5 w-1.5 rounded-full bg-ok" />{mode}</span>
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-ink-2 shadow-[inset_0_0_0_1px_rgba(28,27,46,0.12)]"><span className="h-1.5 w-1.5 rounded-full bg-ok" />{mode}</span>
         </header>
 
         <p className="label mt-5">Where are you?</p>
@@ -120,7 +120,7 @@ export default function Talk() {
               <div className="relative flex h-[13.5rem] w-[13.5rem] items-center justify-center">
                 <span className="absolute inset-10 rounded-full border border-ink/10" />
                 <span className="spin absolute inset-10 rounded-full border-2 border-transparent border-t-ink" />
-                <span className="breathe h-24 w-24 rounded-full" style={{ background: "radial-gradient(circle, #e2b8ff, rgba(240,215,255,0) 70%)" }} />
+                <span className="breathe h-24 w-24 rounded-full" style={{ background: "radial-gradient(circle, #ffd27a, rgba(255,194,75,0) 70%)" }} />
               </div>
               <p className="text-lg font-medium text-ink-2">Listening to what you said…</p>
             </div>
@@ -138,7 +138,7 @@ export default function Talk() {
             <div className="flex flex-col gap-4">
               <div className="rise flex flex-col gap-4">
                 <div className="flex items-center gap-3 text-sm font-medium text-muted">
-                  <span className={`eq flex h-5 items-center gap-[3px] ${speaking ? "text-lav-ink" : "text-ink/25"}`} aria-hidden>
+                  <span className={`eq flex h-5 items-center gap-[3px] ${speaking ? "text-sun-ink" : "text-ink/25"}`} aria-hidden>
                     {[10, 18, 14, 20, 10].map((h, i) => <span key={i} style={{ height: h, animationPlayState: speaking ? "running" : "paused" }} />)}
                   </span>
                   {speaking ? "Saying it out loud" : "Swar said"}
@@ -154,7 +154,7 @@ export default function Talk() {
                 <p className="text-base font-medium text-ink-2">Is this what you meant?</p>
                 <div className="grid grid-cols-2 gap-3">
                   <button onClick={() => setView({ k: "fix", r: view.r })} className={`press flex items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold ${glass}`}><X size={20} /> No</button>
-                  <button onClick={() => { if (view.spoken?.phraseId) learn(view.spoken.phraseId, view.r.frames, view.r.audio); setView({ ...view, confirmed: true }); }} className="press btn-lav flex items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold"><Check size={20} /> Yes</button>
+                  <button onClick={() => { if (view.spoken?.phraseId) learn(view.spoken.phraseId, view.r.frames, view.r.audio); setView({ ...view, confirmed: true }); }} className="press btn-sun flex items-center justify-center gap-2 rounded-2xl py-4 text-lg font-semibold"><Check size={20} /> Yes</button>
                 </div>
                 </div>
               ) : (
@@ -170,7 +170,7 @@ export default function Talk() {
               <h2 className="display rise mb-3 text-[2.5rem] leading-[1.05]">{view.r.level === "medium" ? "Did you mean…" : "Is it one of these?"}</h2>
               <p className="rise -mt-2 mb-2 text-base text-muted">Tap the right one. Swar will say it and remember.</p>
               {view.r.options.map((o, i) => (
-                <button key={i} onClick={() => sayOption(o, view.r, true)} className={`press rise flex items-center gap-4 rounded-[1.4rem] p-4 text-left ${i === 0 && view.r.level === "medium" ? "btn-lav" : glass}`} style={{ animationDelay: `${60 + i * 60}ms` }}>
+                <button key={i} onClick={() => sayOption(o, view.r, true)} className={`press rise flex items-center gap-4 rounded-[1.4rem] p-4 text-left ${i === 0 && view.r.level === "medium" ? "btn-sun" : glass}`} style={{ animationDelay: `${60 + i * 60}ms` }}>
                   <PhraseIcon name={o.icon} size={52} />
                   <span className="flex-1 text-[1.3rem] font-semibold leading-tight">{o.sentence}</span>
                   <ChevronRight size={22} className="opacity-40" />

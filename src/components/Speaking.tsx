@@ -11,7 +11,7 @@ export function Speaking({ text, icon, onClose, tone = "night" }: { text: string
       className={`fade fixed inset-0 z-50 flex flex-col px-7 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))] ${tone === "alert" ? "bg-coral text-ink" : "bg-night text-paper"}`}
     >
       <div className="relative flex items-center gap-3 text-sm font-medium opacity-70">
-        <span className={`eq flex h-5 items-center gap-[3px] ${tone === "alert" ? "text-ink" : "text-lav"}`} aria-hidden>
+        <span className={`eq flex h-5 items-center gap-[3px] ${tone === "alert" ? "text-ink" : "text-sun"}`} aria-hidden>
           <span style={{ height: 10 }} /><span style={{ height: 18 }} /><span style={{ height: 14 }} /><span style={{ height: 20 }} /><span style={{ height: 10 }} />
         </span>
         Speaking for you

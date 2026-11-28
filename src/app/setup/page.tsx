@@ -18,7 +18,7 @@ const TAKES = 2;
 type Take = { blob: Blob; frames: Float32Array[]; url: string };
 
 const Primary = ({ children, ...p }: React.ButtonHTMLAttributes<HTMLButtonElement>) => (
-  <button {...p} className={`press btn-lav flex w-full items-center justify-between rounded-full py-5 pl-7 pr-5 text-lg font-semibold disabled:opacity-40 ${p.className ?? ""}`}>
+  <button {...p} className={`press btn-sun flex w-full items-center justify-between rounded-full py-5 pl-7 pr-5 text-lg font-semibold disabled:opacity-40 ${p.className ?? ""}`}>
     {children}
     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper"><ArrowRight size={20} /></span>
   </button>
@@ -68,7 +68,7 @@ function Setup() {
   if (step === "done")
     return (
       <div className="flex min-h-dvh flex-col pt-16">
-        <span className="rise flex h-20 w-20 items-center justify-center rounded-full bg-lav text-ink shadow-[var(--shadow-lift)]"><Check size={40} strokeWidth={2.4} /></span>
+        <span className="rise flex h-20 w-20 items-center justify-center rounded-full bg-sun text-ink shadow-[var(--shadow-lift)]"><Check size={40} strokeWidth={2.4} /></span>
         <h1 className="display rise mt-10 text-[3.4rem] leading-none" style={{ animationDelay: "60ms" }}>Swar is <em>ready.</em></h1>
         <p className="rise mt-5 text-lg leading-relaxed text-ink-2" style={{ animationDelay: "120ms" }}>
           It now knows how {s.name || "they"} say{s.name ? "s" : ""} {list.filter((p) => p.templates.length).length} everyday phrases. Every time you confirm what was meant, it learns a little more.

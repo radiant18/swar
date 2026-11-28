@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Your voice, understood.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffeb",
-    theme_color: "#ffffeb",
+    background_color: "#fbf7f0",
+    theme_color: "#fbf7f0",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

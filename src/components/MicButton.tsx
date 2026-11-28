@@ -74,7 +74,7 @@ export function MicButton({ onRecorded, disabled, variant = "light", idleText = 
     return (
       <div className="flex flex-col items-center gap-3">
         <div className="relative flex h-[13.5rem] w-[13.5rem] items-center justify-center">
-          <span className="absolute inset-3 rounded-full bg-lav transition-all duration-150" style={{ opacity: recording ? 0.55 + level * 0.45 : 0.45, transform: `scale(${recording ? 1 + level * 0.18 : 1})` }} />
+          <span className="absolute inset-3 rounded-full bg-sun transition-all duration-150" style={{ opacity: recording ? 0.55 + level * 0.45 : 0.45, transform: `scale(${recording ? 1 + level * 0.18 : 1})` }} />
           {!recording && <span className="breathe absolute inset-3 rounded-full border border-ink/10" />}
           <span className="absolute inset-9 rounded-full border border-ink/10" />
           <button
@@ -84,7 +84,7 @@ export function MicButton({ onRecorded, disabled, variant = "light", idleText = 
             onPointerUp={onUp}
             onPointerCancel={onUp}
             onContextMenu={(e) => e.preventDefault()}
-            className={`relative z-10 flex h-32 w-32 items-center justify-center rounded-full bg-ink text-paper shadow-[0_18px_40px_-18px_rgba(26,26,26,0.7)] transition-transform duration-200 ${disabled ? "opacity-40" : ""}`}
+            className={`relative z-10 flex h-32 w-32 items-center justify-center rounded-full bg-deep text-paper shadow-[0_18px_40px_-18px_rgba(43,42,107,0.8)] transition-transform duration-200 ${disabled ? "opacity-40" : ""}`}
             style={{ transform: `scale(${recording ? 1.04 + level * 0.08 : 1})` }}
           >
             {recording ? (
@@ -110,10 +110,10 @@ export function MicButton({ onRecorded, disabled, variant = "light", idleText = 
         onPointerUp={onUp}
         onPointerCancel={onUp}
         onContextMenu={(e) => e.preventDefault()}
-        className={`press relative flex h-32 w-32 items-center justify-center rounded-full bg-ink text-paper shadow-[var(--shadow-lift)] ${disabled ? "opacity-40" : ""}`}
+        className={`press relative flex h-32 w-32 items-center justify-center rounded-full bg-deep text-paper shadow-[var(--shadow-lift)] ${disabled ? "opacity-40" : ""}`}
         style={{ transform: recording ? `scale(${1.03 + level * 0.1})` : undefined }}
       >
-        <span className="absolute inset-0 -z-10 rounded-full bg-lav transition-transform duration-150" style={{ transform: `scale(${recording ? 1.2 + level * 0.4 : 1.12})`, opacity: recording ? 0.9 : 0.6 }} />
+        <span className="absolute inset-0 -z-10 rounded-full bg-sun transition-transform duration-150" style={{ transform: `scale(${recording ? 1.2 + level * 0.4 : 1.12})`, opacity: recording ? 0.9 : 0.6 }} />
         {recording ? (
           <span className="eq relative flex h-10 items-center gap-[4px]" aria-hidden>
             {[0.5, 0.85, 1, 0.75, 0.5].map((h, i) => <span key={i} style={{ height: `${Math.max(10, 40 * h * (0.4 + level * 1.4))}px`, animation: "none" }} />)}

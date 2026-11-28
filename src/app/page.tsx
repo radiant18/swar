@@ -58,7 +58,7 @@ export default function Home() {
         {s.photo ? (
           <img src={s.photo} alt="" className="h-14 w-14 rounded-full object-cover ring-1 ring-ink/10" />
         ) : (
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-lav text-lg font-semibold text-ink">{initials}</div>
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-sun text-lg font-semibold text-ink">{initials}</div>
         )}
         <div className="min-w-0 flex-1">
           <p className="text-sm text-muted">{greeting()}</p>
@@ -69,16 +69,16 @@ export default function Home() {
         </Link>
       </header>
 
-      <Link href="/talk" className="press rise relative block overflow-hidden rounded-[2rem] bg-pine p-6 text-paper glow" style={{ animationDelay: "40ms" }}>
-        <div className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-lav/15" />
+      <Link href="/talk" className="press rise relative block overflow-hidden rounded-[2rem] bg-deep p-6 text-paper glow" style={{ animationDelay: "40ms" }}>
+        <div className="absolute -right-10 -top-16 h-56 w-56 rounded-full bg-sun/15" />
         <div className="relative flex items-center justify-between gap-4">
           <div>
             <p className="display text-[3.3rem] italic leading-none">Speak</p>
             <p className="mt-3 text-[0.95rem] leading-snug text-paper/80">Tap, then say anything.</p>
           </div>
           <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
-            <span className="breathe absolute inset-0 rounded-full bg-lav/30" />
-            <span className="relative flex h-[4.2rem] w-[4.2rem] items-center justify-center rounded-full bg-lav text-ink shadow-xl">
+            <span className="breathe absolute inset-0 rounded-full bg-sun/30" />
+            <span className="relative flex h-[4.2rem] w-[4.2rem] items-center justify-center rounded-full bg-sun text-ink shadow-xl">
               <Mic size={30} strokeWidth={2.2} />
             </span>
           </div>
@@ -165,19 +165,25 @@ function Welcome() {
       <p className="rise mx-auto mt-5 max-w-[19rem] text-center text-[1.02rem] leading-relaxed text-ink-2" style={{ animationDelay: "120ms" }}>
         For people after a stroke, oral cancer surgery, or living with Parkinson&apos;s, cerebral palsy or a stammer.
       </p>
-      <div className="rise mx-auto mt-8 flex h-16 items-center gap-3 rounded-full bg-ink px-6 text-paper shadow-[var(--shadow-lift)]" style={{ animationDelay: "160ms" }} aria-hidden>
-        <span className="eq flex h-8 items-center gap-[4px]">
-          {[12, 22, 30, 18, 26, 14, 24, 10].map((h, i) => <span key={i} style={{ height: h, width: 4, animationDelay: `${i * 0.09}s` }} />)}
-        </span>
-        <span className="h-6 w-px bg-paper/20" />
-        <span className="display text-xl italic">&ldquo;I need water&rdquo;</span>
+      <div className="rise mx-auto mt-8 w-full max-w-[19rem]" style={{ animationDelay: "160ms" }} aria-hidden>
+        <div className="flex items-center gap-3 rounded-2xl bg-raised px-4 py-3">
+          <span className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-muted">They say</span>
+          <span className="eq flex h-7 flex-1 items-center justify-end gap-[3px] text-muted/70">
+            {[8, 20, 6, 26, 12, 4, 18, 24, 7, 14, 22, 5].map((h, i) => <span key={i} style={{ height: h, width: 3, animationDelay: `${(i % 5) * 0.13}s` }} />)}
+          </span>
+        </div>
+        <div className="mx-auto my-1.5 h-5 w-px bg-ink/20" />
+        <div className="rounded-2xl bg-surface p-4 shadow-[var(--shadow-lift)]">
+          <span className="flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-sun-ink"><span className="h-1.5 w-1.5 rounded-full bg-sun" />Swar says</span>
+          <p className="display mt-1.5 text-[1.6rem] leading-tight">I need water, please.</p>
+        </div>
       </div>
       <div className="rise mt-10 rounded-[1.75rem] bg-surface p-5 shadow-[var(--shadow-card)]" style={{ animationDelay: "200ms" }}>
         <p className="label">How it works</p>
         <ol className="mt-4 flex flex-col gap-4">
           {points.map(({ Icon, t, d }, i) => (
             <li key={t} className="flex gap-4">
-              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lav text-ink">
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sun text-ink">
                 <Icon size={20} strokeWidth={1.9} />
                 <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[0.65rem] font-bold text-paper">{i + 1}</span>
               </span>
@@ -191,7 +197,7 @@ function Welcome() {
       </div>
       <p className="rise mt-5 flex items-center justify-center gap-2 text-[0.85rem] text-muted" style={{ animationDelay: "240ms" }}><Lock size={15} /> Recordings never leave this phone.</p>
       <div className="mt-auto pt-8">
-        <Link href="/setup" className="press btn-lav flex items-center justify-between rounded-full py-5 pl-7 pr-5 text-lg font-semibold">
+        <Link href="/setup" className="press btn-sun flex items-center justify-between rounded-full py-5 pl-7 pr-5 text-lg font-semibold">
           Start setup
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper"><ArrowRight size={20} /></span>
         </Link>

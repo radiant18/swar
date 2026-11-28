@@ -37,7 +37,7 @@ export function PhraseIcon({ name, size = 56, dark = false }: { name: string; si
   return (
     <span
       className="inline-flex shrink-0 items-center justify-center rounded-[30%]"
-      style={{ width: size, height: size, background: it.bg, color: it.fg, boxShadow: dark ? undefined : "inset 0 0 0 1px rgba(26,26,26,0.06)" }}
+      style={{ width: size, height: size, background: it.bg, color: it.fg, boxShadow: dark ? undefined : "inset 0 0 0 1px rgba(28,27,46,0.06)" }}
     >
       <it.Icon size={size * 0.48} strokeWidth={1.9} aria-hidden />
     </span>
@@ -45,13 +45,12 @@ export function PhraseIcon({ name, size = 56, dark = false }: { name: string; si
 }
 
 export function Mark({ size = 40, className = "" }: { size?: number; className?: string }) {
+  // Uneven bars on the left settle into an even, clear voice on the right.
+  const bars = [[9, 8], [15, 22], [21, 12], [27, 18], [33, 18], [39, 18]];
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" className={className} aria-hidden>
-      <rect width="48" height="48" rx="14" fill="#1a1a1a" />
-      {[10, 17, 24, 31, 38].map((x, i) => {
-        const h = [10, 20, 28, 18, 10][i];
-        return <rect key={x} x={x - 2} y={24 - h / 2} width="4" height={h} rx="2" fill={i === 2 ? "#f0d7ff" : "#ffffeb"} />;
-      })}
+      <rect width="48" height="48" rx="14" fill="#2b2a6b" />
+      {bars.map(([x, h], i) => <rect key={x} x={x - 2} y={24 - h / 2} width="4" height={h} rx="2" fill={i < 3 ? "#9f9cd6" : "#ffc24b"} />)}
     </svg>
   );
 }

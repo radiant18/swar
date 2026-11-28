@@ -50,7 +50,7 @@ export default function SettingsPage() {
         <LangPick label="Speaks to others in" value={s.listenerLang} onChange={(v) => update({ listenerLang: v })} />
         <Segmented label="Voice" value={s.voice} onChange={(v) => update({ voice: v })} options={[{ v: "female" as const, t: "Female" }, { v: "male" as const, t: "Male" }]} />
         <Segmented label="Speed" value={s.voiceSpeed} onChange={(v) => update({ voiceSpeed: v })} options={[{ v: 0.75, t: "Slow" }, { v: 0.9, t: "Normal" }, { v: 1.1, t: "Fast" }]} />
-        <button onClick={() => speak(phrases[0] ? sentenceFor(phrases[0], s.listenerLang) : "Hello, this is Swar.", s.listenerLang, s)} className="press flex items-center justify-center gap-2 btn-lav rounded-2xl py-4 text-base font-semibold">
+        <button onClick={() => speak(phrases[0] ? sentenceFor(phrases[0], s.listenerLang) : "Hello, this is Swar.", s.listenerLang, s)} className="press flex items-center justify-center gap-2 btn-sun rounded-2xl py-4 text-base font-semibold">
           <Volume2 size={20} /> Hear the voice
         </button>
       </Section>
