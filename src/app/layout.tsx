@@ -4,7 +4,7 @@ import "./globals.css";
 import { SWRegister } from "@/components/SWRegister";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
-const serif = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif-display", display: "swap" });
+const serif = EB_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-serif-display", display: "swap" });
 const deva = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: ["400", "600", "700"], variable: "--font-deva", display: "swap" });
 const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "600", "700"], variable: "--font-tamil", display: "swap" });
 const beng = Noto_Sans_Bengali({ subsets: ["bengali"], weight: ["400", "600", "700"], variable: "--font-beng", display: "swap" });
